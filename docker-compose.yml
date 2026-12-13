@@ -1,0 +1,46 @@
+# First time (or after changing backend code):  docker compose up -d --build
+# After that, the containers start by themselves whenever Docker Desktop is running.
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: smartnote
+      POSTGRES_PASSWORD: smartnote
+      POSTGRES_DB: smartnote
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U smartnote -d smartnote"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  api:
+    build: ./backend
+    restart: unless-stopped
+    env_file: ./backend/.env
+    environment:
+      DATABASE_URL: postgres://smartnote:smartnote@db:5432/smartnote
+      TROCR_SERVICE_URL: http://ocr:8000
+    ports:
+      - "4000:4000"
+    volumes:
+      - uploads:/app/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Optional self-hosted TrOCR engine:  docker compose --profile trocr up -d --build
+  ocr:
+    build: ./ocr-service
+    profiles: ["trocr"]
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+
+volumes:
+  pgdata:
+  uploads:

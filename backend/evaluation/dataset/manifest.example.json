@@ -1,0 +1,20 @@
+[
+  {
+    "image": "samples/en_neat_01.jpg",
+    "groundTruthFile": "samples/en_neat_01.txt",
+    "style": "neat-print",
+    "language": "en"
+  },
+  {
+    "image": "samples/en_cursive_01.jpg",
+    "groundTruth": "The mitochondria produces ATP through cellular respiration.",
+    "style": "cursive",
+    "language": "en"
+  },
+  {
+    "image": "samples/ar_naskh_01.jpg",
+    "groundTruthFile": "samples/ar_naskh_01.txt",
+    "style": "neat-print",
+    "language": "ar"
+  }
+]

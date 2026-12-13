@@ -1,0 +1,14 @@
+node_modules/
+.env
+uploads/
+__pycache__/
+*.pyc
+evaluation/results/
+# Android
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.kotlin/
+captures/

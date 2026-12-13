@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Development: the backend runs over plain http on your computer
+     (10.0.2.2 from the emulator, or your computer's Wi-Fi IP from a phone). -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>
